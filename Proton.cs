@@ -16,7 +16,7 @@ namespace atoms_1
     internal class Proton : Particel
     {
         private const double ProtonRadius = 0.84e-15;
-        private const float ProtonVisualRadius = 12.0f;
+        private const float ProtonVisualRadius = 6.0f;
 
         private double _mass;
         private string _charge;

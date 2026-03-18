@@ -16,7 +16,7 @@ namespace atoms_1
     internal class Electron : Particel
     {
         private const double ElectronRadius = 2.8179403227e-15;
-        private const float ElectronVisualRadius = 5.0f;
+        private const float ElectronVisualRadius = 3.0f;
 
         private double _mass;
         private string _charge;

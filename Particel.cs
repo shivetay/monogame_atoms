@@ -2,10 +2,6 @@
 using Microsoft.Xna.Framework;
 using MonoGame.Extended;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace atoms_1
 {
@@ -48,6 +44,10 @@ namespace atoms_1
         /// Radius used for drawing the particle.
         /// </summary>
         public float RenderRadius => _renderRadius;
+
+        public string? LayerName { get; private set; }
+        public int? LayerPrincipalNumber { get; private set; }
+        public int? LayerSlot { get; private set; }
 
         /// <summary>
         /// Creates a particle and automatically derives visual radius from physical radius.
@@ -115,6 +115,35 @@ namespace atoms_1
             float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
             _particelPosition += _velocity * dt;
             KeepInsideViewport();
+        }
+
+        public void AssignToLayer(string layerName, int principalNumber, int slot)
+        {
+            if (string.IsNullOrWhiteSpace(layerName))
+            {
+                throw new ArgumentException("Layer name must be provided.", nameof(layerName));
+            }
+
+            if (principalNumber < 1)
+            {
+                throw new ArgumentOutOfRangeException(nameof(principalNumber), "Principal number must be >= 1.");
+            }
+
+            if (slot < 1)
+            {
+                throw new ArgumentOutOfRangeException(nameof(slot), "Slot must be >= 1.");
+            }
+
+            LayerName = layerName;
+            LayerPrincipalNumber = principalNumber;
+            LayerSlot = slot;
+        }
+
+        public void ClearLayerAssignment()
+        {
+            LayerName = null;
+            LayerPrincipalNumber = null;
+            LayerSlot = null;
         }
     }
 }
